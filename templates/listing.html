@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listing | KSU Trade Market</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/session.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/session.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/listing.js') }}" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/"><span>KSU</span> Trade Market</a>
+        <nav class="main-nav">
+            <a href="/">Home</a>
+            <a href="/messages">Messages</a>
+            <a href="/create">＋ Post Item</a>
+            <div id="userBadge"></div>
+        </nav>
+    </header>
+    <main>
+        <div id="listingDetail" data-item-id="{{ item_id }}">Loading listing...</div>
+    </main>
+</body>
+</html>

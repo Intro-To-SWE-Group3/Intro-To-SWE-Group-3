@@ -11,6 +11,19 @@ function makeImagePlaceholder() {
 function makeListingCard(listing) {
     const card = document.createElement("article");
     card.className = "listing-card";
+    card.setAttribute("role", "link");
+    card.tabIndex = 0;
+    card.setAttribute("aria-label", `View ${listing.Item_Name || "listing"}`);
+    const openListing = () => {
+        if (listing.Item_ID) window.location.href = `/listing/${listing.Item_ID}`;
+    };
+    card.addEventListener("click", openListing);
+    card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openListing();
+        }
+    });
 
     if (listing.Image_URL) {
         const image = document.createElement("img");
@@ -39,14 +52,11 @@ function makeListingCard(listing) {
     description.className = "listing-card__description";
     description.textContent = listing.Item_Description || "";
 
-    const seller = document.createElement("p");
-    seller.textContent = `Seller ID: ${listing.Seller_ID || "Unknown"}`;
-
     const price = document.createElement("p");
     price.className = "listing-card__price";
     price.textContent = `$${listing.Item_Price ?? ""}`;
 
-    body.append(category, title, description, seller, price);
+    body.append(category, title, description, price);
     card.append(body);
 
     return card;

@@ -9,7 +9,6 @@ const removeImageButton = document.getElementById("removeImage");
 const descriptionInput = document.getElementById("itemDescription");
 const descriptionCount = document.getElementById("descriptionCount");
 const categoryPicker = document.querySelector(".category-picker");
-
 function setStatus(message, type) {
     statusMessage.textContent = message;
     statusMessage.className = type ? `is-${type}` : "";
@@ -123,12 +122,18 @@ listingForm.addEventListener("submit", async (event) => {
     setStatus("");
 
     try {
+        const sellerId = await window.ksuSession.ensure();
+        if (!sellerId) {
+            setStatus("Sign in with your student ID before posting.", "error");
+            return;
+        }
+
         const listing = {
             item_name: document.getElementById("itemName").value.trim(),
             item_description: descriptionInput.value.trim(),
             item_price: Number(document.getElementById("itemPrice").value),
             item_type: listingForm.querySelector("input[name=category]:checked").value,
-            seller_id: document.getElementById("sellerID").value.trim(),
+            seller_id: sellerId,
             image_data: await readFileAsDataURL(imageInput.files[0])
         };
 

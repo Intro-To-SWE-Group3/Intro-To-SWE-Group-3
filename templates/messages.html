@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Messages | KSU Marketplace</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/session.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+  <script src="{{ url_for('static', filename='js/session.js') }}" defer></script>
 </head>
 <body>
   <div class="msg-app">
@@ -13,6 +16,7 @@
       <header class="inbox-head">
         <a class="back" href="/">Back to listings</a>
         <h1>Messages</h1>
+        <div id="userBadge"></div>
       </header>
       <ul class="convo-list" id="convoList"></ul>
     </aside>
@@ -37,6 +41,6 @@
     </main>
 
   </div>
-  <script src="{{ url_for('static', filename='js/messages.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/messages.js') }}" defer></script>
 </body>
 </html>
